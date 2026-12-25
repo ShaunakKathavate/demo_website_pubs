@@ -15,6 +15,8 @@
   --display: "Young Serif", Georgia, serif;
   --body: "Instrument Sans", system-ui, sans-serif;
   --gap: clamp(1.25rem, 4vw, 3rem);
+  --spring: linear(0, .24 8%, .72 20%, 1.02 31%, 1.09 39%, 1.06 49%, .995 65%, .985 74%, 1);
+  --glide: cubic-bezier(.22, .8, .24, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -77,9 +79,18 @@ a:hover { text-decoration-thickness: 2px; }
 .hero .lead { margin-top: 1.1rem; }
 .hero-glass { display: flex; align-items: flex-end; gap: 1rem; }
 .pint { display: block; width: clamp(9.5rem, 40vw, 21rem); height: auto; flex: none; filter: drop-shadow(0 2px 5px rgb(0 0 0 / .55)); }
+.pint-stage { position: relative; flex: none; }
+/* Wider than the drawing, so the glass has room to lean and cast a shadow on the rail */
+.pint-3d { position: absolute; left: -30%; top: -12%; width: 160%; height: 119%; pointer-events: none; visibility: hidden; }
+.pint-stage.ready .pint-3d { visibility: visible; }
+.pint-stage.ready .pint { visibility: hidden; }
 #beer { transition: transform 1.2s ease-out; }
 .glass-note { padding-bottom: 1.5rem; max-width: 11rem; color: var(--moss); }
 .tiles { height: clamp(5.5rem, 14vw, 10rem); margin-top: -4px; background: linear-gradient(#8a5f1c, #f6da98 22%, #d09c3c 55%, #6b4711) 0 0 / 100% 14px no-repeat, url("/img/tiles.svg") 50% 14px / 128px 80px; }
+
+/* Lamplight slides over the glaze as the pointer moves. --light is set by pint3d.js. */
+.tiles { position: relative; }
+.tiles::after { content: ""; position: absolute; inset: 0 -50%; background: radial-gradient(34rem 9rem at 50% 0, rgb(255 214 140 / .3), transparent 70%); transform: translateX(calc(var(--light, 0) * 19%)); mix-blend-mode: screen; pointer-events: none; }
 
 /* Tap list */
 .taps { width: 100%; border-collapse: collapse; }
@@ -217,5 +228,37 @@ details summary { cursor: pointer; font-weight: 650; padding: .9rem 0; }
   .week li > p { margin-top: .75rem; line-height: 1.4; }
 }
 @media (min-width: 48rem) and (max-width: 61.99rem) { .top-book { order: 1; } .nav-toggle { order: 2; margin-left: 0; } .top nav { order: 3; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Motion. Everything here is skipped when the device asks for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .top { view-transition-name: top; }
+  .bar { view-transition-name: bar; }
+  ::view-transition-old(root) { animation: page-out .16s ease-in both; }
+  ::view-transition-new(root) { animation: page-in .42s var(--glide) both; }
+
+  .button { transition: background-color .2s, border-color .2s, box-shadow .2s, transform .45s var(--spring); }
+  .button:not(.quiet, .danger, :disabled) { box-shadow: 0 3px 0 #8a5f1c; }
+  .button:not(:disabled):active { transform: translateY(3px); transition-duration: .2s, .2s, .06s, .06s; }
+  .button:not(.quiet, .danger, :disabled):active { box-shadow: 0 0 0 #8a5f1c; }
+
+  .time span { transition: background-color .2s, color .2s, border-color .2s, transform .45s var(--spring); }
+  .time input:enabled:active + span { transform: scale(.94); }
+
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size .38s var(--glide), content-visibility .38s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+
+  .gate, .gate::backdrop { transition: opacity .3s, transform .5s var(--glide), overlay .5s allow-discrete, display .5s allow-discrete; opacity: 0; }
+  .gate { transform: perspective(60rem) translateY(1.5rem) rotateX(-10deg); }
+  .gate[open], .gate[open]::backdrop { opacity: 1; }
+  .gate[open] { transform: none; }
+  @starting-style {
+    .gate[open], .gate[open]::backdrop { opacity: 0; }
+    .gate[open] { transform: perspective(60rem) translateY(1.5rem) rotateX(10deg); }
+  }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; } }
 @media print { .bar, .top nav, .top-book, .nav-toggle, .hero-glass, .tiles { display: none; } body { background: #fff; color: #000; } }

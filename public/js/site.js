@@ -25,11 +25,18 @@ if (gate) {
 // The glass drains through the evening
 const beer = $('beer');
 if (beer) {
+  let glass = null;
+  // The 3D glass replaces the drawing where the browser can manage it. It waits for the age question, so guests see it fill.
+  const begin = () => import('/js/pint3d.js').then((m) => { glass = m.startPint(beer.ownerSVGElement); glass?.pour(); }).catch(() => { /* keep the drawing */ });
+  if (gate?.open) $('gate-yes').addEventListener('click', begin, { once: true });
+  else begin();
   const refresh = async () => {
     if (document.hidden) return;
     try {
       const s = await (await fetch('/api/status')).json();
       if (typeof s.level !== 'number') return;
+      beer.ownerSVGElement.dataset.level = s.level;
+      glass?.setLevel(s.level);
       beer.setAttribute('transform', `translate(0 ${Math.round((1 - s.level) * 352)})`);
       $('status-headline').textContent = s.headline;
       $('status-detail').textContent = s.detail;

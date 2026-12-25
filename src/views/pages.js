@@ -5,7 +5,7 @@ import { DAY_NAMES, addDays, sayDate, sayTime, toMinutes, weekday } from '../tim
 
 // The glass on the home page. It is full at opening time and empty at last orders.
 const DROP = 352;
-const pint = (level) => html`<svg class="pint" viewBox="0 0 260 420" aria-hidden="true" focusable="false">
+const pint = (level) => html`<svg class="pint" data-level="${level}" viewBox="0 0 260 420" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="ale" x1="0" x2="1"><stop offset="0" stop-color="#7a3a10"/><stop offset=".22" stop-color="#d4832a"/><stop offset=".6" stop-color="#c06f1f"/><stop offset="1" stop-color="#6a300c"/></linearGradient>
     <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#cfe6da" stop-opacity=".3"/><stop offset=".14" stop-color="#cfe6da" stop-opacity=".06"/><stop offset=".85" stop-color="#cfe6da" stop-opacity=".04"/><stop offset="1" stop-color="#cfe6da" stop-opacity=".24"/></linearGradient>

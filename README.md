@@ -50,6 +50,7 @@ src/auth.js          Staff sign-in
 src/http.js          Security headers, files, rate limits
 src/views/           Page templates
 public/              Styles, scripts, fonts, images
+public/js/pint3d.js  The 3D glass on the home page (WebGL, no libraries)
 content/             Starting content
 test/                Automated tests
 ```
