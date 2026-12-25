@@ -1,0 +1,9 @@
+{
+  "seats": 40,
+  "maxParty": 8,
+  "slotMinutes": 30,
+  "stayMinutes": 120,
+  "lastSeatingMinutes": 90,
+  "noticeMinutes": 60,
+  "daysAhead": 60
+}

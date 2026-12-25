@@ -1,0 +1,6 @@
+[
+  { "title": "Quiz night", "kind": "Quiz", "weekly": "tue", "date": "", "time": "20:00", "description": "Six rounds, teams of up to six. The last round is always about the pub.", "entry": "₹100 a head" },
+  { "title": "Table music", "kind": "Live music", "weekly": "thu", "date": "", "time": "20:30", "description": "Acoustic sets played from the corner table, no stage and no amps.", "entry": "Free" },
+  { "title": "Records till late", "kind": "DJ", "weekly": "sat", "date": "", "time": "21:00", "description": "Soul, disco and whatever regulars bring in. Vinyl only.", "entry": "Free" },
+  { "title": "Slow Sunday", "kind": "Food", "weekly": "sun", "date": "", "time": "13:00", "description": "Whole joints and whole cauliflowers off the fire, carved at the bar until they run out.", "entry": "₹750 a plate" }
+]

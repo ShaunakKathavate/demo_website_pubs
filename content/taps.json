@@ -1,0 +1,10 @@
+[
+  { "name": "Lamplighter", "style": "Amber ale", "abv": 4.8, "price": 340, "note": "Toffee, toast, a dry finish", "status": "pouring" },
+  { "name": "Low Tide", "style": "Pilsner", "abv": 4.6, "price": 310, "note": "Crisp and grassy", "status": "pouring" },
+  { "name": "Coal Hole", "style": "Oatmeal stout", "abv": 5.4, "price": 380, "note": "Cocoa and black coffee", "status": "pouring" },
+  { "name": "Second Mango", "style": "Fruited wheat", "abv": 4.9, "price": 360, "note": "Ripe mango, soft and cloudy", "status": "low" },
+  { "name": "Long Way Round", "style": "Pale ale", "abv": 5.1, "price": 350, "note": "Orange peel and pine", "status": "pouring" },
+  { "name": "Night Bus", "style": "Black IPA", "abv": 6.2, "price": 410, "note": "Roast up front, citrus after", "status": "pouring" },
+  { "name": "Hedge Row", "style": "Dry cider", "abv": 5.0, "price": 340, "note": "Sharp apple, no added sugar", "status": "pouring" },
+  { "name": "Early Start", "style": "Ginger beer", "abv": 0, "price": 190, "note": "Alcohol-free, brewed with fresh ginger", "status": "pouring" }
+]

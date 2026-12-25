@@ -1,0 +1,19 @@
+{
+  "name": "The Brass Heron",
+  "tagline": "Eight taps, a wood-fired kitchen and a seat by the bar.",
+  "description": "A neighbourhood pub with eight rotating taps, wood-fired food and something on most nights of the week.",
+  "about": "The Brass Heron is named after the bird on the old door handle. We found it behind three layers of paint, polished it up and built the pub around it.\n\nThe bar pours eight beers at a time and changes them when the barrel runs out, not when the season does. The kitchen cooks over wood and closes an hour before the bar.\n\nThere is no dress code. Come after work, come for the quiz, or come on your own with a book.",
+  "address": "12 Example Street",
+  "city": "Your City",
+  "postcode": "000000",
+  "country": "IN",
+  "phone": "+91 00000 00000",
+  "whatsapp": "910000000000",
+  "email": "hello@example.com",
+  "directions": "Two minutes on foot from the metro station. Street parking opens after 7 pm and there is a paid car park on the next corner.",
+  "instagram": "",
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "legalAge": 21,
+  "lastOrdersMinutes": 30
+}
