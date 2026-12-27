@@ -3,25 +3,19 @@ import { mapLink, money, tel } from './layout.js';
 import { DAYS } from '../schema.js';
 import { DAY_NAMES, addDays, sayDate, sayTime, toMinutes, weekday } from '../time.js';
 
-// The glass on the home page. It is full at opening time and empty at last orders.
-const DROP = 352;
-const pint = (level) => html`<svg class="pint" data-level="${level}" viewBox="0 0 260 420" aria-hidden="true" focusable="false">
+// Bubbles for the drawn pitcher: across, radius, and which of the five rhythms in site.css
+const FIZZ = html`<g class="fizz" fill="#ffe3ad" fill-opacity=".55">${Array.from({ length: 30 }, (_, i) => html`<circle class="f${i % 5}" cx="${58 + ((i * 67) % 182)}" cy="${348 - ((i * 41) % 26)}" r="${(1.4 + ((i * 7) % 5) * 0.45).toFixed(2)}"/>`)}</g>`;
+// The pitcher on the home page, half full. pitcher3d.js replaces this drawing where it can.
+const PITCHER = html`<svg class="pitcher" viewBox="0 0 340 400" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="ale" x1="0" x2="1"><stop offset="0" stop-color="#7a3a10"/><stop offset=".22" stop-color="#d4832a"/><stop offset=".6" stop-color="#c06f1f"/><stop offset="1" stop-color="#6a300c"/></linearGradient>
-    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#cfe6da" stop-opacity=".3"/><stop offset=".14" stop-color="#cfe6da" stop-opacity=".06"/><stop offset=".85" stop-color="#cfe6da" stop-opacity=".04"/><stop offset="1" stop-color="#cfe6da" stop-opacity=".24"/></linearGradient>
-    <clipPath id="inside"><path d="M24 12H236C236 90 228 118 221 160L202 392H58L39 160C32 118 24 90 24 12Z"/></clipPath>
+    <linearGradient id="ale" x1="0" x2="1"><stop offset="0" stop-color="#8a4a14"/><stop offset=".25" stop-color="#e2932f"/><stop offset=".65" stop-color="#c8751f"/><stop offset="1" stop-color="#7a3d10"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#f5ead8" stop-opacity=".28"/><stop offset=".14" stop-color="#f5ead8" stop-opacity=".06"/><stop offset=".85" stop-color="#f5ead8" stop-opacity=".04"/><stop offset="1" stop-color="#f5ead8" stop-opacity=".22"/></linearGradient>
   </defs>
-  <path d="M14 6H246C247 92 238 120 231 162L210 414H50L29 162C22 120 13 92 14 6Z" fill="url(#glass)" stroke="#a9c7b8" stroke-opacity=".55" stroke-width="2.5"/>
-  <g clip-path="url(#inside)">
-    <g fill="none" stroke="#f3ead2" stroke-opacity=".2" stroke-width="5" stroke-linecap="round" stroke-dasharray="46 14 20 30 70 18"><path d="M24 96Q130 110 236 96"/><path d="M34 170Q130 184 226 170"/><path d="M44 246Q130 258 216 246"/></g>
-    <g id="beer" transform="translate(0 ${Math.round((1 - level) * DROP)})">
-      <rect y="70" width="260" height="360" fill="url(#ale)"/>
-      <path d="M0 40Q32 28 65 38T130 36T195 38T260 36V78Q195 90 130 80T0 82Z" fill="#f3ead2"/>
-      <path d="M0 74Q65 88 130 78T260 78V82Q195 94 130 84T0 86Z" fill="#d9b67a"/>
-      <g fill="#f6d9a0" fill-opacity=".45"><circle cx="84" cy="190" r="3"/><circle cx="96" cy="270" r="2.5"/><circle cx="150" cy="150" r="3"/><circle cx="168" cy="235" r="2.5"/><circle cx="120" cy="330" r="2"/><circle cx="182" cy="310" r="3"/><circle cx="132" cy="215" r="2"/></g>
-    </g>
-    <path d="M52 30C52 110 60 140 66 176L82 376" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="11" stroke-linecap="round"/>
-  </g>
+  <path d="M258 108H296Q334 108 334 146V262Q334 300 296 300H252" fill="none" stroke="#c9b6a0" stroke-opacity=".45" stroke-width="22"/>
+  <path d="M4 30Q22 34 28 62L40 370Q42 386 58 386H232Q248 386 250 370L266 30Z" fill="url(#glass)" stroke="#c9b6a0" stroke-opacity=".6" stroke-width="2.5"/>
+  <g class="drink"><path d="M42 206H252L245 354H49Z" fill="url(#ale)"/>${FIZZ}
+  <path d="M40 168Q90 160 146 167T254 166L252 210Q200 216 146 209T42 210Z" fill="#f5ead8"/></g>
+  <path d="M62 60L76 340" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/>
 </svg>`;
 
 const abv = (n) => (n > 0 ? `${n.toFixed(1)}%` : 'Alcohol-free');
@@ -53,9 +47,9 @@ export function home({ site, status, taps, menu, events, hours, closures, today 
       <p class="lead">${site.tagline}</p>
       <div class="actions"><a class="button" href="/book">Book a table</a><a class="button quiet" href="/menu">See the menu</a></div>
     </div>
-    <div class="hero-glass">${pint(status.level)}<p class="glass-note" id="status-detail">${status.detail}</p></div>
+    <div class="hero-glass"><div class="pitcher-stage">${PITCHER}</div><p class="glass-note" id="status-detail">${status.detail}</p></div>
   </div>
-  <div class="tiles" aria-hidden="true"></div>
+  <div class="table" aria-hidden="true"></div>
 </section>
 
 <section class="wrap block split" aria-labelledby="taps-title">

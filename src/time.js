@@ -61,7 +61,7 @@ export function hoursOn(store, date) {
   return { open, close };
 }
 
-/** What the home page glass and headline show right now. */
+/** What the home page headline and note on the home page show right now. */
 export function pubStatus(store, at) {
   const site = store.get('site');
   const { date, minutes } = nowIn(site.timezone, at);
@@ -75,7 +75,6 @@ export function pubStatus(store, at) {
         open: true,
         headline: `Open until ${sayTime(h.close)}`,
         detail: left > 0 ? `${sayLength(left)} until last orders` : 'Last orders have been called',
-        level: Math.max(0, Math.min(1, left / Math.max(1, last - h.open))),
       };
     }
   }
@@ -84,9 +83,9 @@ export function pubStatus(store, at) {
     const h = hoursOn(store, d);
     if (!h || (i === 0 && minutes >= h.open)) continue;
     const when = i === 0 ? '' : i === 1 ? 'tomorrow ' : i < 7 ? `${DAY_NAMES[weekday(d)]} ` : `${sayDate(d, { day: 'numeric', month: 'long' })} `;
-    return { open: false, headline: `Opens ${when}at ${sayTime(h.open)}`, detail: 'The glass fills when we open', level: 0 };
+    return { open: false, headline: `Opens ${when}at ${sayTime(h.open)}`, detail: 'The first pitcher pours when we open' };
   }
-  return { open: false, headline: 'Closed for now', detail: 'Check back soon for opening times', level: 0 };
+  return { open: false, headline: 'Closed for now', detail: 'Check back soon for opening times' };
 }
 
 /** Events between two dates, with weekly events filled in and closed days left out. */

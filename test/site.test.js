@@ -26,7 +26,7 @@ before(async () => {
 after(() => { app.server.closeAllConnections(); app.server.close(); });
 
 test('every public page loads', async () => {
-  for (const p of ['/', '/menu', '/events', '/book', '/private-hire', '/about', '/visit', '/privacy', '/terms', '/accessibility', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/healthz', '/css/site.css', '/js/pint3d.js']) {
+  for (const p of ['/', '/menu', '/events', '/book', '/private-hire', '/about', '/visit', '/privacy', '/terms', '/accessibility', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/healthz', '/css/site.css', '/js/pitcher3d.js', '/img/table.webp']) {
     const res = await fetch(base + p);
     assert.equal(res.status, 200, p);
   }

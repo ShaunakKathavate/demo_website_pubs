@@ -86,7 +86,7 @@ export function createApp(config) {
     '/healthz': (req, res) => { store.db.prepare('SELECT 1').get(); send(req, res, 200, 'text/plain', 'ok'); },
     '/robots.txt': (req, res) => send(req, res, 200, 'text/plain', `User-agent: *\nDisallow: /admin\nDisallow: /booking/\nDisallow: /api/\nSitemap: ${baseUrl}/sitemap.xml\n`),
     '/sitemap.xml': (req, res) => send(req, res, 200, 'application/xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGES.map((p) => `<url><loc>${baseUrl}${p}</loc></url>`).join('')}</urlset>`),
-    '/site.webmanifest': (req, res) => send(req, res, 200, 'application/manifest+json', JSON.stringify({ name: site().name, short_name: site().name, start_url: '/', display: 'standalone', background_color: '#0f211b', theme_color: '#0f211b', icons: [{ src: '/img/icon.svg', sizes: 'any', type: 'image/svg+xml' }] })),
+    '/site.webmanifest': (req, res) => send(req, res, 200, 'application/manifest+json', JSON.stringify({ name: site().name, short_name: site().name, start_url: '/', display: 'standalone', background_color: '#1b1411', theme_color: '#1b1411', icons: [{ src: '/img/icon.svg', sizes: 'any', type: 'image/svg+xml' }] })),
   };
 
   function calendar(req, res, b) {

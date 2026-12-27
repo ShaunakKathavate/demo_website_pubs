@@ -4,7 +4,7 @@ A complete website for a pub: menu, tap list, events, live table booking, privat
 
 ![Home page](docs/home.png)
 
-The home page is built around one idea: the pint glass is full when the pub opens and empty at last orders.
+The home page opens with a 3D glass pitcher being poured half full on a walnut table. The beer sloshes as the pointer moves.
 
 ## Run it
 
@@ -32,7 +32,7 @@ Some things live in the code:
 
 - **Colours and fonts:** the variables at the top of `public/css/site.css`
 - **Private hire spaces, privacy notice, booking terms, accessibility page:** `src/views/pages.js`
-- **Icon and tiles:** `public/img`
+- **Icon and table:** `public/img`
 - **Photos:** add files to `public/photos`, then list them under **Photos** in the staff area
 
 The files in `content/` are only the starting content. Once staff save a section, the saved version in the database is used instead.
@@ -50,7 +50,7 @@ src/auth.js          Staff sign-in
 src/http.js          Security headers, files, rate limits
 src/views/           Page templates
 public/              Styles, scripts, fonts, images
-public/js/pint3d.js  The 3D glass on the home page (WebGL, no libraries)
+public/js/pitcher3d.js  The 3D pitcher on the home page (WebGL, no libraries)
 content/             Starting content
 test/                Automated tests
 ```

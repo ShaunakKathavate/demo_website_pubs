@@ -16,7 +16,7 @@ export function layout({ site, path, title, description, baseUrl, body, ld, priv
 <title>${full}</title>
 <meta name="description" content="${description || site.description}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0f211b">
+<meta name="theme-color" content="#1b1411">
 ${hidden ? html`<meta name="robots" content="noindex">` : html`<link rel="canonical" href="${baseUrl}${path}">
 <meta property="og:title" content="${full}">
 <meta property="og:description" content="${description || site.description}">

@@ -22,22 +22,42 @@ if (gate) {
   $('gate-no').addEventListener('click', () => { gate.querySelector('.gate-no').hidden = false; });
 }
 
-// The glass drains through the evening
-const beer = $('beer');
-if (beer) {
-  let glass = null;
-  // The 3D glass replaces the drawing where the browser can manage it. It waits for the age question, so guests see it fill.
-  const begin = () => import('/js/pint3d.js').then((m) => { glass = m.startPint(beer.ownerSVGElement); glass?.pour(); }).catch(() => { /* keep the drawing */ });
-  if (gate?.open) $('gate-yes').addEventListener('click', begin, { once: true });
-  else begin();
+// Lamplight follows the cursor over rows and buttons. The glow itself is in site.css.
+const LIT = '.button, .small, .taps tr, .hours tr, .grid tbody tr, .dish, .week li, .events li, .spaces div, .facts div, .faqs details, .time, .enquiry';
+if (matchMedia('(hover: hover)').matches) {
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    for (let el = e.target.closest?.(LIT); el; el = el.parentElement?.closest(LIT)) {
+      const box = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${Math.round(e.clientX - box.left)}px`);
+      el.style.setProperty('--my', `${Math.round(e.clientY - box.top)}px`);
+    }
+  }, { passive: true });
+}
+
+// The pitcher on the home page pours as guests arrive
+const pitcher = document.querySelector('.pitcher');
+if (pitcher) {
+  // The 3D pitcher gets ready during the age question and pours once that is answered.
+  // If it is slow or not available, the drawing fills instead, so every guest sees a pour.
+  const answered = new Promise((done) => { if (gate?.open) $('gate-yes').addEventListener('click', done, { once: true }); else done(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pitcher.classList.add('waiting');
+  let drawn = false;
+  const fillDrawing = () => { drawn = true; pitcher.classList.replace('waiting', 'filling'); };
+  let patience;
+  answered.then(() => { patience = setTimeout(fillDrawing, 1200); });
+  import('/js/pitcher3d.js').then((m) => m.startPitcher(pitcher)).then(async (pour) => {
+    if (!pour) throw new Error('No 3D here');
+    await answered;
+    clearTimeout(patience);
+    if (drawn) await Promise.allSettled(pitcher.getAnimations({ subtree: true }).filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished));
+    pour(drawn);
+  }).catch(() => answered.then(() => { clearTimeout(patience); if (!drawn) fillDrawing(); }));
   const refresh = async () => {
     if (document.hidden) return;
     try {
       const s = await (await fetch('/api/status')).json();
-      if (typeof s.level !== 'number') return;
-      beer.ownerSVGElement.dataset.level = s.level;
-      glass?.setLevel(s.level);
-      beer.setAttribute('transform', `translate(0 ${Math.round((1 - s.level) * 352)})`);
+      if (!s.headline) return;
       $('status-headline').textContent = s.headline;
       $('status-detail').textContent = s.detail;
     } catch { /* offline: keep what is shown */ }
