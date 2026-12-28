@@ -1,4 +1,5 @@
 import { html } from './html.js';
+import { sectionIcon } from './icons.js';
 import { mapLink, money, tel } from './layout.js';
 import { DAYS } from '../schema.js';
 import { DAY_NAMES, addDays, sayDate, sayTime, toMinutes, weekday } from '../time.js';
@@ -9,12 +10,12 @@ const FIZZ = html`<g class="fizz" fill="#ffe3ad" fill-opacity=".55">${Array.from
 const PITCHER = html`<svg class="pitcher" viewBox="0 0 340 400" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="ale" x1="0" x2="1"><stop offset="0" stop-color="#8a4a14"/><stop offset=".25" stop-color="#e2932f"/><stop offset=".65" stop-color="#c8751f"/><stop offset="1" stop-color="#7a3d10"/></linearGradient>
-    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#f5ead8" stop-opacity=".28"/><stop offset=".14" stop-color="#f5ead8" stop-opacity=".06"/><stop offset=".85" stop-color="#f5ead8" stop-opacity=".04"/><stop offset="1" stop-color="#f5ead8" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#f5ecdb" stop-opacity=".28"/><stop offset=".14" stop-color="#f5ecdb" stop-opacity=".06"/><stop offset=".85" stop-color="#f5ecdb" stop-opacity=".04"/><stop offset="1" stop-color="#f5ecdb" stop-opacity=".22"/></linearGradient>
   </defs>
-  <path d="M258 108H296Q334 108 334 146V262Q334 300 296 300H252" fill="none" stroke="#c9b6a0" stroke-opacity=".45" stroke-width="22"/>
-  <path d="M4 30Q22 34 28 62L40 370Q42 386 58 386H232Q248 386 250 370L266 30Z" fill="url(#glass)" stroke="#c9b6a0" stroke-opacity=".6" stroke-width="2.5"/>
+  <path d="M258 108H296Q334 108 334 146V262Q334 300 296 300H252" fill="none" stroke="#c9bba2" stroke-opacity=".45" stroke-width="22"/>
+  <path d="M4 30Q22 34 28 62L40 370Q42 386 58 386H232Q248 386 250 370L266 30Z" fill="url(#glass)" stroke="#c9bba2" stroke-opacity=".6" stroke-width="2.5"/>
   <g class="drink"><path d="M42 206H252L245 354H49Z" fill="url(#ale)"/>${FIZZ}
-  <path d="M40 168Q90 160 146 167T254 166L252 210Q200 216 146 209T42 210Z" fill="#f5ead8"/></g>
+  <path d="M40 168Q90 160 146 167T254 166L252 210Q200 216 146 209T42 210Z" fill="#f5ecdb"/></g>
   <path d="M62 60L76 340" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/>
 </svg>`;
 
@@ -28,7 +29,16 @@ const tapTable = (site, taps) => html`<table class="taps">
     <td>${abv(t.abv)}</td><td class="price">${money(site, t.price)}</td></tr>`)}</tbody>
 </table>`;
 
-const dish = (site, d) => html`<li class="dish"><div><h3>${d.name}</h3><p>${d.description}</p>
+// Green dot for veg, red triangle for non-veg, orange egg for egg. The shapes differ so the marks work without colour. The words are in the line below the dish, so screen readers skip the mark.
+const MARKS = {
+  veg: html`<circle cx="10" cy="10" r="4.6" fill="currentColor"/>`,
+  nonveg: html`<path d="M10 5 15.2 14.5H4.8Z" fill="currentColor"/>`,
+  egg: html`<path d="M10 4.4c2.3 0 4.2 3.2 4.2 6.1a4.2 4.4 0 0 1-8.4 0c0-2.9 1.9-6.1 4.2-6.1Z" fill="currentColor"/>`,
+};
+const MARK_FOR = { vegetarian: 'veg', vegan: 'veg', egg: 'egg', 'non-vegetarian': 'nonveg' };
+const mark = (diet) => html`<span class="mark" aria-hidden="true">${diet && html`<svg class="${MARK_FOR[diet]}" viewBox="0 0 20 20" focusable="false"><rect x="1.25" y="1.25" width="17.5" height="17.5" rx="1.5" fill="#fff" stroke="currentColor" stroke-width="2.5"/>${MARKS[MARK_FOR[diet]]}</svg>`}</span>`;
+
+const dish = (site, d) => html`<li class="dish">${mark(d.diet)}<div><h3>${d.name}</h3><p>${d.description}</p>
   ${(d.diet || d.allergens.length > 0) && html`<p class="fine">${[d.diet && d.diet[0].toUpperCase() + d.diet.slice(1), d.allergens.length > 0 && `Contains ${d.allergens.join(', ')}`].filter(Boolean).join('. ')}</p>`}</div>
   <span class="price">${money(site, d.price)}</span></li>`;
 
@@ -41,13 +51,15 @@ export function home({ site, status, taps, menu, events, hours, closures, today 
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i));
   const closed = (d) => closures.some((c) => c.date === d) || hours.find((h) => h.day === weekday(d)).closed;
   return html`<section class="hero">
+  <div class="room"><img src="/img/bar.webp" width="1344" height="536" alt="Our bar at night, with bottles along the counter and glasses hanging above" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <div class="hero-text">
       <h1 id="status-headline">${status.headline}</h1>
+      <p class="status-note" id="status-detail">${status.detail}</p>
       <p class="lead">${site.tagline}</p>
       <div class="actions"><a class="button" href="/book">Book a table</a><a class="button quiet" href="/menu">See the menu</a></div>
     </div>
-    <div class="hero-glass"><div class="pitcher-stage">${PITCHER}</div><p class="glass-note" id="status-detail">${status.detail}</p></div>
+    <div class="hero-glass"><div class="pitcher-stage">${PITCHER}</div></div>
   </div>
   <div class="table" aria-hidden="true"></div>
 </section>
@@ -86,9 +98,9 @@ export function menuPage({ site, menu, taps }) {
   const sections = [...new Set(menu.map((d) => d.section))];
   const slug = (s) => `s-${s.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   return html`${head('Menu', 'Tell us about allergies before you order. The kitchen handles nuts, gluten, milk and fish.')}
-<div class="wrap"><nav class="jump" aria-label="Menu sections"><ul><li><a href="#on-tap">On tap</a></li>${sections.map((s) => html`<li><a href="#${slug(s)}">${s}</a></li>`)}</ul></nav></div>
-<section class="wrap block split" id="on-tap"><h2>On tap</h2>${tapTable(site, taps)}</section>
-${sections.map((s) => html`<section class="wrap block split" id="${slug(s)}"><h2>${s}</h2><ul class="dishes one">${menu.filter((d) => d.section === s).map((d) => dish(site, d))}</ul></section>`)}`;
+<div class="wrap"><nav class="jump" aria-label="Menu sections"><ul><li><a href="#on-tap">${sectionIcon('On tap')}On tap</a></li>${sections.map((s) => html`<li><a href="#${slug(s)}">${sectionIcon(s)}${s}</a></li>`)}</ul></nav></div>
+<section class="wrap block split" id="on-tap"><div class="section-head">${sectionIcon('On tap')}<h2>On tap</h2></div>${tapTable(site, taps)}</section>
+${sections.map((s) => html`<section class="wrap block split" id="${slug(s)}"><div class="section-head">${sectionIcon(s)}<h2>${s}</h2></div><ul class="dishes one">${menu.filter((d) => d.section === s).map((d) => dish(site, d))}</ul></section>`)}`;
 }
 
 export const eventsPage = ({ events }) => html`${head('Events', 'What is on over the next four weeks. Book a table if you want to be sure of a seat.')}

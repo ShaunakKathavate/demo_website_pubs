@@ -16,13 +16,13 @@ export function layout({ site, path, title, description, baseUrl, body, ld, priv
 <title>${full}</title>
 <meta name="description" content="${description || site.description}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#1b1411">
+<meta name="theme-color" content="#1a1712">
 ${hidden ? html`<meta name="robots" content="noindex">` : html`<link rel="canonical" href="${baseUrl}${path}">
 <meta property="og:title" content="${full}">
 <meta property="og:description" content="${description || site.description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${baseUrl}${path}">`}
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon.png" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@ ${ld && jsonLd(ld)}
 <body${staff ? html` class="staff"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-  <a class="wordmark" href="${staff ? '/admin' : '/'}">${site.name}</a>
+  <a class="logo" href="${staff ? '/admin' : '/'}"><img src="/img/logo.webp" width="640" height="660" alt="${site.name}"></a>
   ${staff ? '' : html`<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">More</button>
   <nav id="nav" aria-label="Main"><ul>${NAV.map(link)}</ul></nav>
   <a class="button top-book" href="/book">Book a table</a>`}
@@ -42,7 +42,7 @@ ${ld && jsonLd(ld)}
 <main id="main">${body}</main>
 ${staff ? '' : html`<footer class="foot">
   <div class="wrap foot-in">
-    <div><p class="wordmark">${site.name}</p><p>${site.address}<br>${site.city} ${site.postcode}</p></div>
+    <div><p class="logo"><img src="/img/logo.webp" width="640" height="660" alt="${site.name}"></p><p>${site.address}<br>${site.city} ${site.postcode}</p></div>
     <ul>
       <li><a href="${tel(site)}">${site.phone}</a></li>
       ${site.whatsapp && html`<li><a href="https://wa.me/${site.whatsapp}">WhatsApp</a></li>`}
@@ -59,6 +59,7 @@ ${staff ? '' : html`<footer class="foot">
   <a href="/book" class="bar-main">Book</a><a href="/menu">Menu</a><a href="${tel(site)}" data-count="call">Call</a><a href="${mapLink(site)}" data-count="directions">Directions</a>
 </nav>
 ${gate && html`<dialog class="gate" id="gate" aria-labelledby="gate-title">
+  <p class="logo"><img src="/img/logo.webp" width="640" height="660" alt=""></p>
   <h2 id="gate-title">Are you ${site.legalAge} or over?</h2>
   <p>This site is about a pub and shows alcoholic drinks.</p>
   <p class="gate-no" role="status" hidden>You need to be ${site.legalAge} or over to see this site.</p>

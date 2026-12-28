@@ -1,10 +1,10 @@
 # Pub website, dark theme
 
-A complete website for a pub: menu, tap list, events, live table booking, private hire enquiries and a staff area for editing everything. "The Brass Heron", its beers, dishes and prices are made-up sample content.
+A complete website for a pub: menu, tap list, events, live table booking, private hire enquiries and a staff area for editing everything. It is set up for VINTAGE 7. The beers, dishes, prices and contact details are made-up sample content.
 
 ![Home page](docs/home.png)
 
-The home page opens with a 3D glass pitcher being poured half full on a walnut table. The beer sloshes as the pointer moves.
+The home page opens with a 3D glass pitcher being poured half full on a walnut table, in front of a photo of the bar. The beer sloshes as the pointer moves.
 
 ## Run it
 
@@ -32,7 +32,7 @@ Some things live in the code:
 
 - **Colours and fonts:** the variables at the top of `public/css/site.css`
 - **Private hire spaces, privacy notice, booking terms, accessibility page:** `src/views/pages.js`
-- **Icon and table:** `public/img`
+- **Logo, tab icon, table and home page photo:** `public/img` (replace `bar.webp` to change the home page photo, `arch.webp` to change the photo behind the pages)
 - **Photos:** add files to `public/photos`, then list them under **Photos** in the staff area
 
 The files in `content/` are only the starting content. Once staff save a section, the saved version in the database is used instead.

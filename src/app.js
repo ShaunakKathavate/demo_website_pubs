@@ -54,7 +54,7 @@ export function createApp(config) {
     return { '@context': 'https://schema.org', '@type': 'Menu', name: `${s.name} menu`, hasMenuSection: [...new Set(menu.map((d) => d.section))].map((name) => ({
       '@type': 'MenuSection', name, hasMenuItem: menu.filter((d) => d.section === name).map((d) => ({
         '@type': 'MenuItem', name: d.name, description: d.description, offers: { '@type': 'Offer', price: d.price, priceCurrency: s.currency },
-        ...(d.diet && { suitableForDiet: `https://schema.org/${d.diet === 'vegan' ? 'VeganDiet' : 'VegetarianDiet'}` }),
+        ...(['vegetarian', 'vegan'].includes(d.diet) && { suitableForDiet: `https://schema.org/${d.diet === 'vegan' ? 'VeganDiet' : 'VegetarianDiet'}` }),
       })),
     })) };
   }
@@ -86,7 +86,7 @@ export function createApp(config) {
     '/healthz': (req, res) => { store.db.prepare('SELECT 1').get(); send(req, res, 200, 'text/plain', 'ok'); },
     '/robots.txt': (req, res) => send(req, res, 200, 'text/plain', `User-agent: *\nDisallow: /admin\nDisallow: /booking/\nDisallow: /api/\nSitemap: ${baseUrl}/sitemap.xml\n`),
     '/sitemap.xml': (req, res) => send(req, res, 200, 'application/xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGES.map((p) => `<url><loc>${baseUrl}${p}</loc></url>`).join('')}</urlset>`),
-    '/site.webmanifest': (req, res) => send(req, res, 200, 'application/manifest+json', JSON.stringify({ name: site().name, short_name: site().name, start_url: '/', display: 'standalone', background_color: '#1b1411', theme_color: '#1b1411', icons: [{ src: '/img/icon.svg', sizes: 'any', type: 'image/svg+xml' }] })),
+    '/site.webmanifest': (req, res) => send(req, res, 200, 'application/manifest+json', JSON.stringify({ name: site().name, short_name: site().name, start_url: '/', display: 'standalone', background_color: '#1a1712', theme_color: '#1a1712', icons: [{ src: '/img/icon.png', sizes: '512x512', type: 'image/png' }] })),
   };
 
   function calendar(req, res, b) {

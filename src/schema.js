@@ -19,7 +19,7 @@ export const SCHEMA = {
     fields: [
       f('section', 'Section', 'text', req), f('name', 'Name', 'text', req), f('description', 'Description'),
       f('price', 'Price', 'number', { min: 0 }),
-      f('diet', 'Diet', 'select', { options: ['', 'vegetarian', 'vegan'] }),
+      f('diet', 'Diet', 'select', { options: ['', 'vegetarian', 'vegan', 'egg', 'non-vegetarian'] }),
       f('allergens', 'Allergens (separate with commas)', 'tags'), f('highlight', 'Show on home page', 'bool'),
     ],
   },

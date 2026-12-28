@@ -426,7 +426,9 @@ export async function startPitcher(svg) {
     gl.viewport(0, 0, w, h);
     const unit = glass.width / 3.4;
     // The body stands left of centre, which leaves room for the handle.
-    view = { unit: unit * dpr, x: (glass.left - box.left + glass.width * 0.426) * dpr, y: (box.bottom - glass.bottom + glass.height * 0.03) * dpr };
+    // offsetLeft and offsetTop ignore the slide-in. Screen positions would not, and the pitcher would be drawn outside the canvas.
+    const below = canvas.offsetTop + box.height - glass.height;
+    view = { unit: unit * dpr, x: (glass.width * 0.426 - canvas.offsetLeft) * dpr, y: (below + glass.height * 0.03) * dpr };
   }
 
   function simulate(dt) {
@@ -585,7 +587,8 @@ export async function startPitcher(svg) {
   document.addEventListener('visibilitychange', () => wake());
   calm.addEventListener('change', () => wake());
   new ResizeObserver(() => { if (!dead) { resize(); draw(); } }).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(canvas);
+  // Watch the stage, not the canvas: the canvas slides in from off screen, which would pause it before it arrives.
+  new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; if (visible) wake(); }).observe(stage);
   canvas.addEventListener('webglcontextlost', () => { dead = true; stage.classList.remove('ready'); });
   return (late) => {
     pouring = true;
